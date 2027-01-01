@@ -96,28 +96,59 @@ int main()
 
 quick sort
 
-partition funtion
-int partition(int arr[], int low, int high)
+
+#include <stdio.h>
+
+void swap(int *a, int *b)
 {
-    int pivot = arr[high];
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int partition(int A[], int low, int high)
+{
+    int pivot = A[high];
     int i = low - 1;
 
     for (int j = low; j < high; j++)
     {
-        if (arr[j] <= pivot)
+        if (A[j] <= pivot)
         {
             i++;
-
-            int temp = arr[i];
-            arr[i] = arr[j];
-            arr[j] = temp;
+            swap(&A[i], &A[j]);
         }
     }
 
-    int temp = arr[i + 1];
-    arr[i + 1] = arr[high];
-    arr[high] = temp;
+    swap(&A[i + 1], &A[high]);
 
     return i + 1;
 }
 
+void quicksort(int A[], int low, int high)
+{
+    if (low < high)
+    {
+        int pi = partition(A, low, high);
+
+        quicksort(A, low, pi - 1);
+        quicksort(A, pi + 1, high);
+    }
+}
+
+int main()
+{
+    int A[] = {10, 7, 8, 9, 1, 5};
+    int n = sizeof(A) / sizeof(A[0]);
+
+    quicksort(A, 0, n - 1);
+
+    printf("Sorted array: ");
+
+    for (int i = 0; i < n; i++)
+    {
+        printf("%d ", A[i]);
+    }
+
+    return 0;
+}
